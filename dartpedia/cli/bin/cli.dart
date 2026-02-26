@@ -7,7 +7,7 @@ void main(List<String> arguments) {
     printUsage();
   } else if (arguments.first == 'version') {
     print('Dartpedia CLI version $version');
-  } else if (arguments.first == 'search') {
+  } else if (arguments.first == 'wikipedia') {
     // Add this new block:
     final inputArgs = arguments.length > 1 ? arguments.sublist(1) : null;
     searchWikipedia(inputArgs);
@@ -19,7 +19,7 @@ void main(List<String> arguments) {
 void printUsage() {
   // Add this new function
   print(
-    "The following commands are valid: 'help', 'version', 'search <ARTICLE-TITLE>'",
+    "The following commands are valid: 'help', 'version', 'wikipedia <ARTICLE-TITLE>'",
   );
 }
 
@@ -37,15 +37,15 @@ void searchWikipedia(List<String>? arguments) async {
     }
     // setting the input that will be prompted mid compilation to be the articleTitile
     articleTitle = inputFromStdin;
-
-  } 
+  }
   // in this case we will just use the argument inhereted directly from the main ,where it would be called
   else {
     articleTitle = arguments.join(' ');
   }
-  print('current article title : $articleTitle');
+  final articleContent = await getWiki(articleTitle);
+  
   print('Here ya go!');
-  print('(Pretend this is an article about "$articleTitle")');
+  print('(Pretend this is an article about "$articleContent")');
 }
 
 Future<String> getWiki(String articleTitle) async {
